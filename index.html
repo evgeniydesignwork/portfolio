@@ -160,6 +160,9 @@
   footer h2 em::after{content:" "}
   html.js footer h2 em{display:block;white-space:nowrap;width:max-content}
   html.js footer h2 em::after{content:none}
+  html.js .fit.fitwrap em{display:inline;white-space:normal;width:auto}
+  html.js .fit.fitwrap em::after{content:" "}
+  .fit{overflow-wrap:break-word}
   footer .row{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;margin-top:36px}
   footer .tg{font-size:var(--h4);font-weight:500;display:flex;align-items:center;gap:12px}
   footer .tg svg{width:26px;height:26px;color:var(--accent)}
@@ -567,13 +570,21 @@
 <script>
 (function(){
   document.querySelectorAll('.fit').forEach(function(h){
+  var MIN=28,MAX=104,busy=false;
   function fit(){
+    if(busy)return; busy=true;
+    h.classList.remove('fitwrap');
     h.style.fontSize='100px';
     var cs=getComputedStyle(h.parentElement),W=h.parentElement.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),max=0;
     h.querySelectorAll('em').forEach(function(e){max=Math.max(max,e.getBoundingClientRect().width)});
-    var fs=Math.min(104,Math.max(22,100*W/max)); h.style.fontSize=fs+'px';
+    var fs=max?100*W/max:MAX;
+    if(fs<MIN){fs=MIN;h.classList.add('fitwrap');}
+    h.style.fontSize=Math.min(MAX,fs)+'px';
+    busy=false;
   }
   fit();addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then(fit);
+  // refit when the text changes (e.g. the browser translates the page)
+  if(window.MutationObserver){var t;new MutationObserver(function(){clearTimeout(t);t=setTimeout(fit,60)}).observe(h,{childList:true,subtree:true,characterData:true});}
   });
 })();
 </script>
