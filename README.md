@@ -12,6 +12,7 @@ index.html      the whole site: styles, markup and scripts
 img/            screenshots and previews (JPEG)
   bd_*          BigDeal Partners case
   lb_*          Lubit Casino case
+  cp_*          Capico case
 fonts/          Inter + Inter Display, subset to Latin + Cyrillic (WOFF2, OFL licence)
 ```
 
@@ -24,6 +25,7 @@ Pages are sections of `index.html`, switched by the URL hash:
 | `#` / `#work` | Home — hero, project cards, contact |
 | `#bigdeal` | Case 01 — BigDeal Partners landing |
 | `#lubit`   | Case 02 — Lubit Casino MVP       |
+| `#capico`  | Case 03 — Capico marketing site  |
 
 Routing works with JavaScript (`data-view` + `.on`) and without it (CSS `:target`), so the page also renders in preview apps that do not run scripts (e.g. iOS Quick Look).
 
