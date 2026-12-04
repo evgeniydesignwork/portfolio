@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evgeniy — UI/UX Designer</title>
+<link rel="artifact-thumbnail" href="img/bd_cover.jpg">
+<style>
+  @font-face{font-family:"Inter";font-weight:400;font-display:swap;src:url(fonts/Inter-Regular.woff2) format("woff2")}
+  @font-face{font-family:"Inter";font-weight:500;font-display:swap;src:url(fonts/Inter-Medium.woff2) format("woff2")}
+  @font-face{font-family:var(--fd);font-weight:600;font-display:swap;src:url(fonts/InterDisplay-SemiBold.woff2) format("woff2")}
+  @font-face{font-family:var(--fd);font-weight:700;font-display:swap;src:url(fonts/InterDisplay-Bold.woff2) format("woff2")}
+  @font-face{font-family:var(--fd);font-weight:800;font-display:swap;src:url(fonts/InterDisplay-ExtraBold.woff2) format("woff2")}
+  :root{
+    --bg:#0e0e10; --bg2:#151518; --panel:#1b1b1f; --line:rgba(255,255,255,.09);
+    --fg:#f2f2f0; --muted:#9a9a9f; --dim:#6b6b72;
+    --accent:#ff3b0d; --accent-soft:rgba(255,59,13,.14);
+    --max:1180px; --radius:18px;
+
+    /* ---- Type system ----
+       Display : hero / footer statement, fitted to grid width (cap 104px)
+       H1      : case title                        clamp(40 → 72)
+       H2      : section title (Selected work)     clamp(30 → 44)
+       H3      : card / block title                24px
+       H4      : step caption, scope, outcome      18px
+       H5      : small label / eyebrow / caption   12px, uppercase where decorative
+       Body    : 16 default · 18 lead · 14 meta  */
+    --fd:"Inter Tight","Inter",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --fb:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --fm:ui-monospace,SFMono-Regular,Menlo,monospace;
+    --h1:clamp(40px,5.6vw,72px); --h2:clamp(30px,4vw,44px); --h3:24px; --h4:18px; --h5:12px;
+    --lead:18px; --body:16px; --meta:14px;
+    --lh-tight:1.05; --lh-head:1.15; --lh-body:1.55;
+    --ls-head:-.025em; --ls-display:-.035em; --ls-label:.06em;
+  }
+  .h1,.h2,.h3,.h4{font-family:var(--fd);font-weight:700;margin:0;color:var(--fg)}
+  .h1{font-size:var(--h1);line-height:var(--lh-tight);letter-spacing:var(--ls-display);font-weight:800}
+  .h2{font-size:var(--h2);line-height:var(--lh-tight);letter-spacing:var(--ls-head)}
+  .h3{font-size:var(--h3);line-height:var(--lh-head);letter-spacing:var(--ls-head)}
+  .h4{font-size:var(--h4);line-height:var(--lh-head);letter-spacing:-.01em}
+  .h5{font-family:var(--fd);font-size:var(--h5);font-weight:600;line-height:1.3;letter-spacing:var(--ls-label);text-transform:uppercase;color:var(--dim);margin:0}
+  .h5.accent{color:var(--accent)}
+  .cap12{font-size:var(--h5);line-height:1.35;color:var(--muted);font-family:var(--fm)}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  html,body{overflow-x:hidden}
+  *{min-width:0}
+  body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--fb);font-size:var(--body);line-height:var(--lh-body);-webkit-font-smoothing:antialiased}
+  h1,h2,h3,h4,h5{font-family:var(--fd);letter-spacing:var(--ls-head);margin:0;font-weight:700;line-height:var(--lh-tight)}
+  p{margin:0}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%;height:auto}
+  .shot img,.pcard .thumb img{height:100%}
+  .pcard .thumb img{height:auto}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
+
+  /* nav */
+  .nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);background:rgba(14,14,16,.78);border-bottom:1px solid var(--line)}
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .brand{font-family:var(--fd);font-weight:700;font-size:var(--h4);letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
+  .brand i{width:9px;height:9px;border-radius:50%;background:var(--accent);display:inline-block}
+  .nav nav{display:flex;gap:26px;font-size:var(--meta);color:var(--muted)}
+  .nav nav a:hover{color:var(--fg)}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;font-size:var(--meta);font-weight:500;border:1px solid var(--line);color:var(--fg);transition:.2s}
+  .btn:hover{border-color:rgba(255,255,255,.3)}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn.primary:hover{background:#ff5533}
+  .btn svg{width:16px;height:16px}
+
+  /* hero */
+  .hero{padding:112px 0 72px}
+  .eyebrow{font-family:var(--fd);font-size:var(--h5);letter-spacing:var(--ls-label);text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:22px}
+  .hero h1{font-size:clamp(40px,7.2vw,104px);font-weight:800;letter-spacing:var(--ls-display);max-width:none;line-height:1}
+  .hero h1 em{display:inline;font-style:normal}
+  .hero h1 em::after{content:" "}
+  html.js .hero h1 em{display:block;white-space:nowrap;width:max-content}
+  html.js .hero h1 em::after{content:none}
+  .hero h1 span{color:var(--muted)}
+  .hero p{max-width:none;color:var(--muted);font-size:clamp(var(--lead),1.7vw,24px);margin-top:28px}
+  .hero .cta{display:flex;gap:12px;margin-top:36px;flex-wrap:wrap}
+  .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin-top:64px}
+  .facts div{background:var(--bg2);padding:22px 24px}
+  .facts b{display:block;font-family:var(--fd);font-size:var(--h4);font-weight:700;letter-spacing:-.01em;line-height:var(--lh-head)}
+  .facts span{font-size:var(--meta);color:var(--muted)}
+
+  /* section heads */
+  .sec{padding:72px 0 96px}
+  .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:24px;margin-bottom:32px}
+  .sec-head h2{font-size:var(--h2)}
+  .sec-head span{color:var(--dim);font-size:var(--meta);font-family:var(--fd)}
+
+  /* project index */
+  .plist{display:grid;gap:18px}
+  .pcard{display:grid;grid-template-columns:1.25fr 1fr;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--bg2);transition:.25s}
+  .pcard:hover{border-color:rgba(255,255,255,.25);transform:translateY(-2px)}
+  .pcard .thumb{overflow:hidden;background:#cfcfd1;position:relative;min-height:0}
+  .pcard .thumb img{position:absolute;top:0;left:0;width:100%;height:auto}
+  .pcard .body{padding:34px;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+  .pcard .num{font-family:var(--fd);color:var(--dim);font-size:var(--h5);letter-spacing:var(--ls-label);text-transform:uppercase;font-weight:600}
+  .pcard h3{font-size:var(--h3);line-height:var(--lh-head);margin-top:10px}
+  .pcard p{color:var(--muted);margin-top:12px;font-size:var(--body)}
+  .tags{display:flex;flex-wrap:wrap;gap:8px}
+  .tag{font-size:var(--h5);padding:6px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+
+  /* case study */
+  .case{}
+  .case-hero{padding:96px 0 40px}
+  .case-hero h2{font-size:var(--h1);font-weight:800;letter-spacing:var(--ls-display);max-width:16ch}
+  .case-hero .lead{font-size:var(--lead);color:var(--muted);max-width:640px;margin-top:24px}
+  .meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;margin-top:48px;padding-top:28px;border-top:1px solid var(--line)}
+  .meta dt{font-family:var(--fd);font-size:var(--h5);font-weight:600;letter-spacing:var(--ls-label);text-transform:uppercase;color:var(--dim);margin-bottom:6px}
+  .meta dd{margin:0;font-size:var(--meta)}
+  .cover{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);margin-top:48px}
+  .shot{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:#101014;display:flex}
+  .shot img{width:100%;height:100%;object-fit:cover;object-position:top}
+  .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+
+  .block{display:grid;grid-template-columns:260px 1fr;gap:48px;padding:56px 0;border-top:1px solid var(--line)}
+  .block h3{font-size:var(--h3);line-height:var(--lh-head)}
+  .block .k{color:var(--dim);font-size:var(--h5);font-family:var(--fd);font-weight:600;letter-spacing:var(--ls-label);margin-bottom:10px}
+  .block .txt{color:#cfcfd2;font-size:var(--lead);max-width:720px}
+  .block .txt p+p{margin-top:16px}
+  .block p.txt{font-size:var(--lead)}
+  .block ul{margin:0;padding:0;list-style:none;display:grid;gap:14px}
+  .block li{display:grid;grid-template-columns:28px 1fr;gap:14px;color:#cfcfd2;font-size:var(--lead)}
+  .block li b{color:var(--accent);font-family:var(--fd);font-weight:700}
+  .block li strong{color:var(--fg);font-weight:600}
+
+  .steps{display:grid;gap:56px;margin-top:8px}
+  .step{display:grid;grid-template-columns:260px 1fr;gap:48px;align-items:start}
+  .step .cap{position:static}
+  .step .cap .n{color:var(--accent);font-family:var(--fd);font-weight:600;font-size:var(--h5);letter-spacing:var(--ls-label);text-transform:uppercase}
+  .step .cap h4{font-size:var(--h4);line-height:var(--lh-head);margin-top:8px}
+  .step .cap p{color:var(--muted);font-size:var(--meta);margin-top:10px}
+
+  .kit{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+  .kit .card{min-width:0;overflow:hidden}
+  .kit .card{border:1px solid var(--line);border-radius:var(--radius);background:var(--bg2);padding:28px}
+  .kit .card h4{font-size:var(--h4);line-height:var(--lh-head);margin-bottom:18px}
+  .sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:10px}
+  .sw div{aspect-ratio:1;border-radius:10px;border:1px solid rgba(255,255,255,.08);position:relative;margin-bottom:44px}
+  .sw span{position:absolute;left:0;right:0;top:100%;margin-top:6px;font-size:var(--h5);letter-spacing:0;line-height:1.35;overflow:hidden;color:var(--muted);font-family:var(--fm);text-align:center}
+  .type-row{display:flex;flex-direction:column;gap:8px}
+  .type-row span{font-family:var(--fd);font-weight:800;line-height:1;letter-spacing:-.03em;color:#ddd}
+  .type-row small{color:var(--muted);font-size:var(--h5);line-height:1.35;font-family:var(--fm)}
+
+  .fullpage{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#cfcfd1;max-height:720px;overflow-y:auto}
+  .fullpage::-webkit-scrollbar{width:10px}.fullpage::-webkit-scrollbar-thumb{background:#555;border-radius:10px}
+  .hint{color:var(--dim);font-size:var(--h5);margin-top:12px}
+
+  .outcome{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+  .outcome div{border:1px solid var(--line);border-radius:var(--radius);padding:26px;background:var(--bg2)}
+  .outcome b{display:block;font-family:var(--fd);font-size:var(--h4);line-height:var(--lh-head);letter-spacing:-.01em;margin-bottom:8px}
+  .outcome p{color:var(--muted);font-size:var(--meta)}
+
+  /* footer */
+  footer{padding:72px 0 30px}
+  footer h2{font-size:clamp(36px,6.5vw,104px);font-weight:800;letter-spacing:var(--ls-display);max-width:none;line-height:1}
+  footer h2 em{display:inline;font-style:normal}
+  footer h2 em::after{content:" "}
+  html.js footer h2 em{display:block;white-space:nowrap;width:max-content}
+  html.js footer h2 em::after{content:none}
+  footer .row{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;margin-top:36px}
+  footer .tg{font-size:var(--h4);font-weight:500;display:flex;align-items:center;gap:12px}
+  footer .tg svg{width:26px;height:26px;color:var(--accent)}
+  footer small{color:var(--dim);font-size:var(--h5)}
+
+  @media (max-width:860px){
+    .pcard .thumb{aspect-ratio:16/10}
+    .pcard,.block,.step{grid-template-columns:1fr}
+    .nav nav{display:none}
+    .block{gap:20px}
+    .sec{padding:64px 0}
+  }
+
+  .phones{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:18px}
+  .phones .shot{background:#101014}
+  .stack{display:grid;gap:18px}
+  .scope{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+  .scope div{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--bg2);font-size:var(--meta);color:#cfcfd2}
+  .scope b{display:block;font-family:var(--fd);font-size:var(--h5);color:var(--dim);font-weight:600;letter-spacing:var(--ls-label);text-transform:uppercase;margin-bottom:6px}
+
+  [data-view]{display:none}
+  [data-view="home"]{display:block}
+  [data-view]:target{display:block}
+  body:has([data-view]:target) [data-view="home"]{display:none}
+  html.js [data-view]{display:none}
+  html.js [data-view].on{display:block}
+  .casebar{display:flex;justify-content:space-between;align-items:center;padding-top:28px;font-size:var(--meta);color:var(--dim);font-family:var(--fd)}
+  .casebar .back{color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:8px 14px;transition:.2s}
+  .casebar .back:hover{color:var(--fg);border-color:rgba(255,255,255,.3)}
+  .case .case-hero{padding-top:56px}
+  .nextcase{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);border-radius:var(--radius);padding:32px;margin:0 0 72px;background:var(--bg2);transition:.2s}
+  .nextcase:hover{border-color:rgba(255,255,255,.3)}
+  .nextcase span{font-size:var(--h5);font-weight:600;color:var(--dim);font-family:var(--fd);letter-spacing:var(--ls-label);text-transform:uppercase}
+  .nextcase b{font-family:var(--fd);font-size:var(--h3);font-weight:700;letter-spacing:var(--ls-head)}
+  #bgfx{position:fixed;inset:0;z-index:0;pointer-events:none}
+  body>*:not(#bgfx){position:relative;z-index:1}
+</style>
+</head>
+<body>
+<script>document.documentElement.className+=" js"</script>
+<canvas id="bgfx" aria-hidden="true"></canvas>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#work"><i></i>Evgeniy</a>
+    <nav>
+      <a href="#work">All work</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn primary" href="https://t.me/evgencreative" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.04 15.6 8.9 19.3c.4 0 .6-.2.8-.4l2-1.9 4.1 3c.8.4 1.3.2 1.5-.7l2.7-12.6c.2-1.1-.4-1.5-1.1-1.2L3.2 11.6c-1.1.4-1.1 1-.2 1.3l4 1.2 9.3-5.8c.4-.3.8-.1.5.2L9.04 15.6z"/></svg>
+      @evgencreative
+    </a>
+  </div>
+</header>
+
+<div data-view="home">
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="eyebrow">UI/UX Designer · Web & Product</div>
+    <h1 class="fit"><em>I design websites</em><em>that look loud <span>and</span></em><em><span>read clearly.</span></em></h1>
+    <p>Hi, I'm Evgeniy. I work on landing pages, marketing sites and product interfaces — from structure and copy hierarchy to a visual system that developers can build from without guessing.</p>
+    <div class="cta">
+      <a class="btn primary" href="#work">See selected work</a>
+      <a class="btn" href="https://t.me/evgencreative" target="_blank" rel="noopener">Message on Telegram</a>
+    </div>
+    <div class="facts">
+      <div><b>Landing & marketing sites</b><span>Structure, UX writing hierarchy, visual direction</span></div>
+      <div><b>Product UI</b><span>Flows, screens, states, UI kits for handoff</span></div>
+      <div><b>Figma</b><span>Components, variables, dev-ready files</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="work">
+  <div class="wrap">
+    <div class="sec-head"><h2>Selected work</h2><span>2 case studies · 2024 — 2025</span></div>
+    <div class="plist">
+      <a class="pcard" href="#bigdeal">
+        <div class="thumb"><img src="img/bd_cover.jpg" width="1600" height="1876" alt="BigDeal Partners landing page — hero section" decoding="async"></div>
+        <div class="body">
+          <div>
+            <div class="num">01 / Landing page</div>
+            <h3>BigDeal Partners</h3>
+            <p>A premium affiliate-program landing for the iGaming Tier-1 market: oversized typography, one signal color and 3D brand objects instead of stock casino clichés.</p>
+          </div>
+          <div class="tags"><span class="tag">Landing page</span><span class="tag">Visual direction</span><span class="tag">UI kit</span><span class="tag">Figma</span></div>
+        </div>
+      </a>
+      <a class="pcard" href="#lubit">
+        <div class="thumb"><img src="img/lb_card.jpg" width="1600" height="2166" alt="Lubit Casino — lobby" decoding="async"></div>
+        <div class="body">
+          <div>
+            <div class="num">02 / Product · Web & mobile</div>
+            <h3>Lubit Casino — MVP</h3>
+            <p>A full crypto-casino platform for an MVP launch: lobby, onboarding with 2FA and KYC, crypto deposits, bonuses and quests, account area — 60+ screens for desktop and mobile.</p>
+          </div>
+          <div class="tags"><span class="tag">Product UI</span><span class="tag">UX flows</span><span class="tag">Mobile</span><span class="tag">Design system</span></div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- ============ CASE: BIGDEAL ============ -->
+<article class="case" id="bigdeal" data-view="bigdeal">
+  <div class="wrap casebar"><a href="#work" class="back">← All work</a><span>Case 01 / 02</span></div>
+  <div class="wrap">
+    <div class="case-hero">
+      <div class="eyebrow">Case 01 · Landing page · 2024</div>
+      <h2>BigDeal Partners — an affiliate landing that doesn't look like every other one</h2>
+      <p class="lead">BigDeal Partners is a casino affiliate program focused on the Tier-1 market. The task: a landing page that feels premium and memorable to experienced affiliates, while still letting them find commissions, GEOs and traffic rules in seconds.</p>
+      <dl class="meta">
+        <div><dt>Client</dt><dd>BigDeal Partners (iGaming affiliate program)</dd></div>
+        <div><dt>Role</dt><dd>UI/UX design, visual direction</dd></div>
+        <div><dt>Deliverables</dt><dd>Desktop landing (8 sections), UI kit foundations</dd></div>
+        <div><dt>Tools</dt><dd>Figma</dd></div>
+      </dl>
+      <div class="cover"><img src="img/bd_hero.jpg" width="1600" height="1283" alt="BigDeal Partners — hero screen" loading="lazy" decoding="async"></div>
+    </div>
+
+    <div class="block">
+      <div><div class="k">01</div><h3>Challenge</h3></div>
+      <div class="txt">
+        <p>Affiliate-program sites tend to look the same: dark backgrounds, neon gradients, a wall of bonuses. The audience — experienced affiliates — scans them in a few seconds looking for four things: commission model, target GEOs, allowed traffic sources and proof that the program actually pays.</p>
+        <p>The brief was to stand out from that pattern and read as a "big deal", without hiding the facts behind decoration.</p>
+      </div>
+    </div>
+
+    <div class="block">
+      <div><div class="k">02</div><h3>Design decisions</h3></div>
+      <ul>
+        <li><b>1</b><div><strong>Typography is the hero.</strong> Oversized statements — WE KNOW HOW, WHY BIG DEAL, BRANDS — anchor each section, so the page has a rhythm you can feel while scrolling even before you read the details.</div></li>
+        <li><b>2</b><div><strong>One signal color on a neutral canvas.</strong> A single orange-red on cool grey. Everything that matters — headlines, numbers, primary buttons — is orange; everything else stays quiet.</div></li>
+        <li><b>3</b><div><strong>3D brand objects instead of stock casino imagery.</strong> Translucent branded chips, dice and a roulette wheel on a laptop carry the "casino" context while keeping the page clean and modern.</div></li>
+        <li><b>4</b><div><strong>Built for scanning.</strong> Numbered "why" list, three commission cards, traffic sources as giant words, FAQ accordion — the key facts are laid out as patterns, not paragraphs.</div></li>
+      </ul>
+    </div>
+
+    <div class="block" style="display:block">
+      <div style="margin-bottom:40px"><div class="k">03</div><h3>Page walkthrough</h3></div>
+      <div class="steps">
+
+        <div class="step">
+          <div class="cap"><div class="n">HERO</div><h4>First screen</h4><p>Statement headline, one-line positioning, and a strip of affiliate-network logos (Awin, impact.com, Affilka, Rakuten, Admitad, PartnerStack) as social proof. Branded 3D objects break the grid and point toward the content.</p></div>
+          <div class="shot"><img src="img/bd_hero.jpg" width="1600" height="1283" alt="Hero section" loading="lazy" decoding="async"></div>
+        </div>
+
+        <div class="step">
+          <div class="cap"><div class="n">PROOF</div><h4>Numbers that matter</h4><p>Three figures in a full-bleed orange band — weekly income, total paid out, promo budget. A bold, table-like layout: label left, number right, nothing else.</p></div>
+          <div class="shot"><img src="img/bd_stats.jpg" width="1600" height="593" alt="Key numbers section" loading="lazy" decoding="async"></div>
+        </div>
+
+        <div class="step">
+          <div class="cap"><div class="n">WHY</div><h4>Ten reasons, one column</h4><p>Instead of icon cards, a numbered list with generous row height. It reads top to bottom in one pass and ends with the first "Get Started" call to action.</p></div>
+          <div class="shot"><img src="img/bd_why.jpg" width="1600" height="1608" alt="Why BigDeal section" loading="lazy" decoding="async"></div>
+        </div>
+
+        <div class="step">
+          <div class="cap"><div class="n">COMMISSIONS</div><h4>CPA · RevShare · Hybrid</h4><p>The question every affiliate asks first gets its own three-card block. Rates are set in display size so they can be compared at a glance.</p></div>
+          <div class="shot"><img src="img/bd_commissions.jpg" width="1600" height="708" alt="Commissions section" loading="lazy" decoding="async"></div>
+        </div>
+
+        <div class="step">
+          <div class="cap"><div class="n">TRAFFIC</div><h4>Approved sources as typography</h4><p>SEO, PPC, ASO, E-mail, Streamers — set as giant white words with small 3D icons tucked between letters. A rule list turned into a poster.</p></div>
+          <div class="shot"><img src="img/bd_traffic.jpg" width="1600" height="766" alt="Traffic sources section" loading="lazy" decoding="async"></div>
+        </div>
+
+        <div class="step">
+          <div class="cap"><div class="n">BRANDS</div><h4>The product behind the program</h4><p>A single oversized word and a 3D slot machine introduce the casino brand, with two buttons: open the brand and read more.</p></div>
+          <div class="shot"><img src="img/bd_brands.jpg" width="1600" height="600" alt="Brands section" loading="lazy" decoding="async"></div>
+        </div>
+
+        <div class="step">
+          <div class="cap"><div class="n">FAQ + CTA</div><h4>Answers, then the ask</h4><p>An accordion with [+] / [–] markers keeps the FAQ compact, and the page closes on the same WE KNOW HOW statement it opened with — now paired with the final call to action.</p></div>
+          <div class="two"><div class="shot"><img src="img/bd_faq.jpg" width="1600" height="983" alt="FAQ section" loading="lazy" decoding="async"></div><div class="shot"><img src="img/bd_footer.jpg" width="1600" height="654" alt="Final CTA and footer" loading="lazy" decoding="async"></div></div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="block">
+      <div><div class="k">04</div><h3>UI kit foundations</h3></div>
+      <div>
+        <p class="txt" style="margin-bottom:24px">Alongside the landing, the file includes the basics a product team needs to keep building: a neutral + accent palette with semantic colors, a Helvetica Neue type scale, and a button set with Primary / Secondary / Ghost / Link / Destructive types in two sizes and four states.</p>
+        <div class="kit">
+          <div class="card">
+            <h4>Palette</h4>
+            <div class="sw">
+              <div class="light" style="background:#ffffff"><span>neutral<br>0</span></div>
+              <div class="light" style="background:#e7e9eb"><span>neutral<br>100</span></div>
+              <div class="light" style="background:#cfd1d4"><span>neutral<br>200</span></div>
+              <div style="background:#6b7187"><span>neutral<br>400</span></div>
+              <div style="background:#1b1b20"><span>neutral<br>500</span></div>
+              <div style="background:#ff6b45"><span>orange<br>100</span></div>
+              <div style="background:#ff3b0d"><span>orange<br>200</span></div>
+              <div style="background:#e6300a"><span>orange<br>300</span></div>
+              <div style="background:#4e81ff"><span>blue<br>200</span></div>
+              <div style="background:#2d9f85"><span>green<br>200</span></div>
+            </div>
+          </div>
+          <div class="card">
+            <h4>Type scale</h4>
+            <div class="type-row">
+              <span style="font-size:56px">WE KNOW HOW</span><small>Display · Helvetica Neue Bold · uppercase, tight tracking</small>
+              <span style="font-size:28px;font-weight:700;margin-top:10px">Why Big Deal</span><small>H2 · Bold 20/26 → scaled for web</small>
+              <span style="font-size:16px;font-weight:500;margin-top:10px;letter-spacing:0">Body · Medium 14/20 · Regular 13/19</span><small>Body 1–4</small>
+            </div>
+          </div>
+        </div>
+        <div class="shot" style="margin-top:18px;background:#e1e1e3"><img src="img/bd_buttons.jpg" width="702" height="590" alt="Button component set — types, sizes and states" loading="lazy" decoding="async"></div>
+      </div>
+    </div>
+
+    <div class="block">
+      <div><div class="k">05</div><h3>Full page</h3></div>
+      <div>
+        <div class="fullpage"><img src="img/bd_full.jpg" width="1000" height="4700" alt="BigDeal Partners landing — full page" loading="lazy" decoding="async"></div>
+        <p class="hint">Scroll inside the frame to see the whole 1920 × 9025 desktop layout.</p>
+      </div>
+    </div>
+
+    <div class="block">
+      <div><div class="k">06</div><h3>Outcome</h3></div>
+      <div class="outcome">
+        <div><b>8 sections</b><p>Complete desktop landing from first screen to footer, with a consistent scroll rhythm.</p></div>
+        <div><b>1 accent, 1 grid</b><p>A visual system strict enough that new sections can be added without breaking the look.</p></div>
+        <div><b>Dev-ready kit</b><p>Palette, type scale and button states documented in the same Figma file for handoff.</p></div>
+      </div>
+    </div>
+    <a class="nextcase" href="#lubit"><span>Next case</span><b>Lubit Casino — MVP →</b></a>
+  </div>
+</article>
+
+<!-- ============ CASE: LUBIT ============ -->
+<article class="case" id="lubit" data-view="lubit">
+  <div class="wrap casebar"><a href="#work" class="back">← All work</a><span>Case 02 / 02</span></div>
+  <div class="wrap">
+    <div class="case-hero">
+      <div class="eyebrow">Case 02 · Product design · Web & mobile · 2025</div>
+      <h2>Lubit Casino — designing a crypto-casino platform from zero to MVP</h2>
+      <p class="lead">A new online casino with crypto wallets and a futures section on the side. The job was the whole product surface: game lobby, onboarding, payments, bonuses, account area and every system state — on desktop and mobile — ready for the first release.</p>
+      <dl class="meta">
+        <div><dt>Client</dt><dd>Lubit — crypto casino platform (mockups carry the Bitwave brand)</dd></div>
+        <div><dt>Role</dt><dd>Product designer: UX flows, UI, mobile adaptation</dd></div>
+        <div><dt>Scope</dt><dd>60+ desktop & mobile screens, component library</dd></div>
+        <div><dt>Tools</dt><dd>Figma — components, variants, auto layout</dd></div>
+      </dl>
+      <div class="cover"><img src="img/lb_cover.jpg" width="1600" height="1000" alt="Lubit Casino — game lobby" loading="lazy" decoding="async"></div>
+    </div>
+
+    <div class="block">
+      <div><div class="k">01</div><h3>Challenge</h3></div>
+      <div class="txt">
+        <p>An MVP casino has to do three things at once: get a new player from landing to first deposit in as few steps as possible, keep a returning player inside the lobby, and satisfy compliance — 2FA, KYC, transaction history — without making the product feel like a bank form.</p>
+        <p>On top of that, the platform is crypto-first (USDT balance, 30+ coins for deposit) but still has to welcome users who have never bought crypto. And every screen had to exist in two layouts: desktop and a 390 px mobile version.</p>
+      </div>
+    </div>
+
+    <div class="block">
+      <div><div class="k">02</div><h3>What was designed</h3></div>
+      <div class="scope">
+        <div><b>Acquisition</b>Landing, register / login modals, social sign-in, welcome-bonus hook</div>
+        <div><b>Lobby</b>Main page, categories, providers, favorites, search, VIP club</div>
+        <div><b>Money</b>Deposit & withdraw (crypto / fiat), transactions, pending states</div>
+        <div><b>Account & trust</b>Profile, 2FA, 3-step KYC, games history, security</div>
+        <div><b>Retention</b>Bonus calendar, welcome pack, regular & special bonuses, personal quests</div>
+        <div><b>Support</b>Help center, confirmation & thank-you pages, 404, technical-work screen</div>
+        <div><b>Mobile</b>390 px versions of all core flows with a bottom tab bar</div>
+        <div><b>System</b>Sidebar (rail / expanded), header, cards, forms, tables, states</div>
+      </div>
+    </div>
+
+    <div class="block">
+      <div><div class="k">03</div><h3>Design decisions</h3></div>
+      <ul>
+        <li><b>1</b><div><strong>Lobby built around game tiles, not banners.</strong> One promo carousel on top, then a category tab bar and horizontal rails (Recent, Hot, Instant…). The UI stays dark and quiet so the providers' artwork carries the color.</div></li>
+        <li><b>2</b><div><strong>Register-to-deposit in one modal.</strong> Sign-up is two fields, the welcome bonus sits in the same modal, and the primary button already says "Deposit and play". Deposit itself is a two-choice screen — "I have crypto" / "I don't" — the second path routes to Apple Pay, Google Pay or card.</div></li>
+        <li><b>3</b><div><strong>Compliance as a progressive checklist.</strong> KYC is split into Personal data → Documents → Liveness check with visible step states; 2FA fits on one screen with a QR code, a backup key and an "I've saved the code" confirmation before the verification input.</div></li>
+        <li><b>4</b><div><strong>Retention surfaces look like a game, not a table.</strong> A bonus calendar with daily claims, a welcome pack with escalating percentages, and quests as cards with progress bars and a reward.</div></li>
+        <li><b>5</b><div><strong>One sidebar, two widths.</strong> A 68 px icon rail on inner pages and a 246 px expanded navigation in the lobby, so the 1280 px content column stays identical everywhere.</div></li>
+      </ul>
+    </div>
+
+    <div class="block" style="display:block">
+      <div style="margin-bottom:40px"><div class="k">04</div><h3>Key screens</h3></div>
+      <div class="steps">
+
+        <div class="step">
+          <div class="cap"><div class="n">ONBOARDING</div><h4>Register, log in, secure</h4><p>Modal-based auth over the landing. Register shows the bonus and two consent checkboxes; 2FA is set up on a single screen with QR code and recovery key.</p></div>
+          <div class="stack">
+            <div class="shot"><img src="img/lb_register.jpg" width="1600" height="924" alt="Register modal" loading="lazy" decoding="async"></div>
+            <div class="two"><div class="shot"><img src="img/lb_login.jpg" width="1600" height="924" alt="Login modal" loading="lazy" decoding="async"></div><div class="shot"><img src="img/lb_2fa.jpg" width="1600" height="904" alt="2FA setup" loading="lazy" decoding="async"></div></div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="cap"><div class="n">MONEY</div><h4>Deposit & transactions</h4><p>Deposit asks one question — do you have crypto? — and shows 30+ coins or Apple Pay / Google Pay / card. The transactions table handles pending crypto states with an explorer link.</p></div>
+          <div class="two"><div class="shot"><img src="img/lb_deposit.jpg" width="1600" height="924" alt="Deposit modal" loading="lazy" decoding="async"></div><div class="shot"><img src="img/lb_transactions.jpg" width="1600" height="1083" alt="Transactions" loading="lazy" decoding="async"></div></div>
+        </div>
+
+        <div class="step">
+          <div class="cap"><div class="n">ACCOUNT</div><h4>Profile & KYC</h4><p>A left card with level, XP and quick links; the content column holds settings or the three-step verification with upload zones and a liveness check.</p></div>
+          <div class="two"><div class="shot"><img src="img/lb_account.jpg" width="1600" height="1083" alt="Account settings" loading="lazy" decoding="async"></div><div class="shot"><img src="img/lb_kyc.jpg" width="1600" height="1166" alt="KYC verification" loading="lazy" decoding="async"></div></div>
+        </div>
+
+        <div class="step">
+          <div class="cap"><div class="n">RETENTION</div><h4>Bonuses, quests, VIP</h4><p>Bonus calendar with daily claims and wager progress, a four-step welcome pack, quest cards with progress and reward, and the VIP club page.</p></div>
+          <div class="stack">
+            <div class="shot"><img src="img/lb_bonuses.jpg" width="1600" height="1250" alt="Bonuses page" loading="lazy" decoding="async"></div>
+            <div class="two"><div class="shot"><img src="img/lb_quests.jpg" width="1600" height="1166" alt="Personal quests" loading="lazy" decoding="async"></div><div class="shot"><img src="img/lb_vip.jpg" width="1600" height="1250" alt="VIP page" loading="lazy" decoding="async"></div></div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="cap"><div class="n">LOBBY</div><h4>Categories & edge states</h4><p>Category pages reuse the same rail and grid; help center, 404 and technical-work screens keep the player inside the product when something goes wrong.</p></div>
+          <div class="stack">
+            <div class="shot"><img src="img/lb_category.jpg" width="1600" height="1000" alt="Category page" loading="lazy" decoding="async"></div>
+            <div class="two"><div class="shot"><img src="img/lb_help.jpg" width="1600" height="1000" alt="Help center" loading="lazy" decoding="async"></div><div class="shot"><img src="img/lb_404.jpg" width="1600" height="933" alt="404 page" loading="lazy" decoding="async"></div></div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="cap"><div class="n">MOBILE</div><h4>Same flows at 390 px</h4><p>Bottom tab bar — Menu · Casino · Deposit · Search · Profile — with Deposit as the highlighted center action. Modals become full-height sheets.</p></div>
+          <div class="phones">
+            <div class="shot"><img src="img/lb_m_main.jpg" width="390" height="844" alt="Mobile lobby" loading="lazy" decoding="async"></div>
+            <div class="shot"><img src="img/lb_m_register.jpg" width="390" height="924" alt="Mobile register" loading="lazy" decoding="async"></div>
+            <div class="shot"><img src="img/lb_m_deposit.jpg" width="390" height="844" alt="Mobile deposit" loading="lazy" decoding="async"></div>
+            <div class="shot"><img src="img/lb_m_account.jpg" width="390" height="844" alt="Mobile 2FA" loading="lazy" decoding="async"></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="block">
+      <div><div class="k">05</div><h3>Full lobby</h3></div>
+      <div>
+        <div class="fullpage"><img src="img/lb_main_full.jpg" width="1000" height="2534" alt="Lubit Casino — full main page" loading="lazy" decoding="async"></div>
+        <p class="hint">Scroll inside the frame to see the whole 1920 × 4866 lobby page.</p>
+      </div>
+    </div>
+
+    <div class="block">
+      <div><div class="k">06</div><h3>Outcome</h3></div>
+      <div class="outcome">
+        <div><b>60+ screens</b><p>Every MVP flow covered on desktop and mobile, including error, pending and empty states.</p></div>
+        <div><b>Component-based file</b><p>Sidebar, header, cards, forms and tables as Figma components with variants — new pages assemble from existing parts.</p></div>
+        <div><b>Dev-ready handoff</b><p>A consistent 1280 px content grid, named states and annotated edge cases for the development team.</p></div>
+      </div>
+    </div>
+    <a class="nextcase" href="#bigdeal"><span>Next case</span><b>BigDeal Partners →</b></a>
+  </div>
+</article>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="eyebrow">Contact</div>
+    <h2 class="fit"><em>Have a website or</em><em>product to design?</em><em>Let's talk.</em></h2>
+    <div class="row">
+      <a class="tg" href="https://t.me/evgencreative" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.04 15.6 8.9 19.3c.4 0 .6-.2.8-.4l2-1.9 4.1 3c.8.4 1.3.2 1.5-.7l2.7-12.6c.2-1.1-.4-1.5-1.1-1.2L3.2 11.6c-1.1.4-1.1 1-.2 1.3l4 1.2 9.3-5.8c.4-.3.8-.1.5.2L9.04 15.6z"/></svg>
+        Telegram — @evgencreative
+      </a>
+      <small>© 2026 Evgeniy · UI/UX Designer</small>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+(function(){
+  var c=document.getElementById('bgfx'),x=c.getContext('2d'),P=[],W,H,dpr=Math.min(window.devicePixelRatio||1,2);
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function size(){W=innerWidth;H=innerHeight;c.width=W*dpr;c.height=H*dpr;c.style.width=W+'px';c.style.height=H+'px';x.setTransform(dpr,0,0,dpr,0,0)}
+  function mk(fresh){return{x:Math.random()*W,y:fresh?-10:Math.random()*H,s:1.5+Math.random()*2.5,vy:(0.15+Math.random()*0.4),vx:(Math.random()-.5)*0.12,a:0.15+Math.random()*0.45,r:Math.random()*Math.PI,vr:(Math.random()-.5)*0.01,tw:Math.random()*6.28}}
+  function init(){size();P=[];var n=Math.round(W*H/6500);for(var i=0;i<n;i++)P.push(mk(false))}
+  function draw(t){
+    x.clearRect(0,0,W,H);x.fillStyle='#ff3b0d';
+    for(var i=0;i<P.length;i++){var p=P[i];
+      p.y+=p.vy;p.x+=p.vx;p.r+=p.vr;
+      if(p.y>H+10||p.x<-10||p.x>W+10)P[i]=p=mk(true);
+      x.globalAlpha=p.a*(0.6+0.4*Math.sin(t*0.0015+p.tw));
+      x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillRect(-p.s/2,-p.s/2,p.s,p.s);x.restore();}
+    x.globalAlpha=1;
+    if(!reduce&&!document.hidden)requestAnimationFrame(draw);
+  }
+  init();addEventListener('resize',init);document.addEventListener('visibilitychange',function(){if(!document.hidden)requestAnimationFrame(draw)});requestAnimationFrame(draw);
+})();
+(function(){
+  var views={home:1,bigdeal:1,lubit:1};
+  function show(){
+    var h=(location.hash||'').replace('#','');
+    var v=views[h]?h:'home';
+    document.querySelectorAll('[data-view]').forEach(function(el){el.classList.toggle('on',el.getAttribute('data-view')===v)});
+    if(h==='work'){var w=document.getElementById('work');if(w){w.scrollIntoView();return}}
+    if(h==='contact'){var c=document.getElementById('contact');if(c){c.scrollIntoView();return}}
+    window.scrollTo(0,0);
+  }
+  window.addEventListener('hashchange',show);
+  show();
+})();
+</script>
+<script>
+(function(){
+  document.querySelectorAll('.fit').forEach(function(h){
+  function fit(){
+    h.style.fontSize='100px';
+    var cs=getComputedStyle(h.parentElement),W=h.parentElement.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),max=0;
+    h.querySelectorAll('em').forEach(function(e){max=Math.max(max,e.getBoundingClientRect().width)});
+    var fs=Math.min(104,Math.max(22,100*W/max)); h.style.fontSize=fs+'px';
+  }
+  fit();addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then(fit);
+  });
+})();
+</script>
+</body>
+</html>
