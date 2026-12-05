@@ -13,6 +13,7 @@ img/            screenshots and previews (JPEG)
   bd_*          BigDeal Partners case
   lb_*          Lubit Casino case
   cp_*          Capico case
+  wg_*          Wagibet case
 fonts/          Inter + Inter Display, subset to Latin + Cyrillic (WOFF2, OFL licence)
 ```
 
@@ -26,6 +27,7 @@ Pages are sections of `index.html`, switched by the URL hash:
 | `#bigdeal` | Case 01 — BigDeal Partners landing |
 | `#lubit`   | Case 02 — Lubit Casino MVP       |
 | `#capico`  | Case 03 — Capico marketing site  |
+| `#wagibet` | Case 04 — Wagibet casino & sportsbook |
 
 Routing works with JavaScript (`data-view` + `.on`) and without it (CSS `:target`), so the page also renders in preview apps that do not run scripts (e.g. iOS Quick Look).
 
