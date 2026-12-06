@@ -218,6 +218,11 @@
   .nav .btn{width:44px;padding:0;justify-content:center;gap:0}
 }
 @media (max-width:370px){.switch a{padding:0 8px;font-size:12px}.nav-right .brand{font-size:14px}}
+
+/* red hover highlight for outlined buttons, plates and cards */
+.btn,.facts div,.outcome div,.scope div,.kit .card,.pcard,.tile,.nextcase,.casebar .back,.clip .frame,.reel-ctrl button,.lb button,.lb .x,.lb .nv{transition:border-color .25s,box-shadow .3s,transform .35s,background .2s,color .2s}
+.btn:not(.primary):hover,.casebar .back:hover,.nextcase:hover,.pcard:hover,.tile:hover,.facts div:hover,.outcome div:hover,.scope div:hover,.kit .card:hover,.reel-ctrl button:hover,.lb button:hover,.lb .x:hover,.lb .nv:hover,.clip:hover .frame{border-color:rgba(255,59,13,.75);box-shadow:0 0 26px -4px rgba(255,59,13,.45)}
+.btn:not(.primary):hover,.casebar .back:hover{color:#fff}
 </style>
 </head>
 <body>
@@ -256,7 +261,7 @@
 
 <section class="sec" id="work">
   <div class="wrap">
-    <div class="sec-head"><h2>Selected work</h2><span>5 case studies · 2022 — 2025</span></div>
+    <div class="sec-head"><h2>Selected work</h2><span>4 case studies · 2022 — 2025</span></div>
     <div class="plist">
       <a class="pcard" href="#bigdeal">
         <div class="thumb"><img src="img/bd_cover.jpg" width="1600" height="1876" alt="BigDeal Partners landing page — hero section" decoding="async"></div>
@@ -299,16 +304,6 @@
           </div>
           <div class="tags"><span class="tag">Product UI</span><span class="tag">Navigation</span><span class="tag">Mobile</span><span class="tag">Components</span></div>
         </div>
-      <a class="pcard" href="#rave">
-        <div class="thumb"><img src="img/rv_card.jpg" width="1440" height="1700" alt="Rave — online casino lobby" decoding="async"></div>
-        <div class="body">
-          <div>
-            <div class="num">05 / Product UI · Design system</div>
-            <h3>Rave</h3>
-            <p>An online casino built on its own design system: 140+ desktop and mobile screens covering the lobby, deposit and withdrawal, sign-up, profile and KYC verification, bonuses, catalogue and game page.</p>
-          </div>
-          <div class="tags"><span class="tag">Product UI</span><span class="tag">Design system</span><span class="tag">User flows</span><span class="tag">Mobile</span></div>
-        </div>
       </a>
     </div>
   </div>
@@ -317,7 +312,7 @@
 
 <!-- ============ CASE: BIGDEAL ============ -->
 <article class="case" id="bigdeal" data-view="bigdeal">
-  <div class="wrap casebar"><a href="#work" class="back">← All work</a><span>Case 01 / 05</span></div>
+  <div class="wrap casebar"><a href="#work" class="back">← All work</a><span>Case 01 / 04</span></div>
   <div class="wrap">
     <div class="case-hero">
       <div class="eyebrow">Case 01 · Landing page · 2024</div>
@@ -447,7 +442,7 @@
 
 <!-- ============ CASE: LUBIT ============ -->
 <article class="case" id="lubit" data-view="lubit">
-  <div class="wrap casebar"><a href="#work" class="back">← All work</a><span>Case 02 / 05</span></div>
+  <div class="wrap casebar"><a href="#work" class="back">← All work</a><span>Case 02 / 04</span></div>
   <div class="wrap">
     <div class="case-hero">
       <div class="eyebrow">Case 02 · Product design · Web & mobile · 2025</div>
@@ -568,7 +563,7 @@
 
 <!-- ============ CASE: CAPICO ============ -->
 <article class="case" id="capico" data-view="capico">
-  <div class="wrap casebar"><a href="#work" class="back">← All work</a><span>Case 03 / 05</span></div>
+  <div class="wrap casebar"><a href="#work" class="back">← All work</a><span>Case 03 / 04</span></div>
   <div class="wrap">
     <div class="case-hero">
       <div class="eyebrow">Case 03 · Marketing website · Desktop, tablet & mobile · 2022</div>
@@ -699,7 +694,7 @@
 
 <!-- ============ CASE: WAGIBET ============ -->
 <article class="case" id="wagibet" data-view="wagibet">
-  <div class="wrap casebar"><a href="#work" class="back">← All work</a><span>Case 04 / 05</span></div>
+  <div class="wrap casebar"><a href="#work" class="back">← All work</a><span>Case 04 / 04</span></div>
   <div class="wrap">
     <div class="case-hero">
       <div class="eyebrow">Case 04 · Product UI · iGaming platform · Desktop & mobile</div>
@@ -820,138 +815,6 @@
         <div><b>Desktop & mobile</b><p>Lobby, five category pages, menus and game preview designed for 1440 and 360 px.</p></div>
       </div>
     </div>
-    <a class="nextcase" href="#rave"><span>Next case</span><b>Rave →</b></a>
-  </div>
-</article>
-
-<!-- ============ CASE: RAVE ============ -->
-<article class="case" id="rave" data-view="rave">
-  <div class="wrap casebar"><a href="#work" class="back">← All work</a><span>Case 05 / 05</span></div>
-  <div class="wrap">
-    <div class="case-hero">
-      <div class="eyebrow">Case 05 · Product UI · Online casino · Desktop & mobile · 2024</div>
-      <h2>Rave — an online casino built on its own design system</h2>
-      <p class="lead">Rave is an online casino with slots, live casino and instant games. The work covered the whole player journey — from the lobby and sign-up to deposits, withdrawals, KYC verification, bonuses and bet history — and a design system that keeps more than 140 desktop and mobile screens consistent.</p>
-      <dl class="meta">
-        <div><dt>Client</dt><dd>Rave — online casino</dd></div>
-        <div><dt>Role</dt><dd>UI/UX design, design system, user flows</dd></div>
-        <div><dt>Scope</dt><dd>140+ screens: lobby, cashier, auth, profile & KYC, bonuses, catalogue, game page — desktop and mobile</dd></div>
-        <div><dt>Tools</dt><dd>Figma — design system, components, variants</dd></div>
-      </dl>
-      <div class="cover"><img src="img/rv_cover.jpg" width="1440" height="1024" alt="Rave — casino lobby" loading="lazy" decoding="async"></div>
-    </div>
-
-    <div class="block">
-      <div><div class="k">01</div><h3>Challenge</h3></div>
-      <div class="txt">
-        <p>A casino lives or dies on two moments: the first deposit and the first withdrawal. Both involve money, forms and waiting, and both are where players drop off or lose trust. Around them sit compliance steps — verification documents, politically exposed person (PEP) checks — that players see as obstacles.</p>
-        <p>The product also needed to grow: new categories, providers and promotions added without redesign. That called for a system first, screens second.</p>
-      </div>
-    </div>
-
-    <div class="block">
-      <div><div class="k">02</div><h3>Design decisions</h3></div>
-      <ul>
-        <li><b>1</b><div><strong>One signature gradient for "money" actions.</strong> Deposit, Withdraw, Sign up and Log in share a green-to-yellow gradient; everything else uses quiet outlines. A player always knows which button moves money or opens the account.</div></li>
-        <li><b>2</b><div><strong>Cashier as short modals, not pages.</strong> Choose a method, pick an amount with presets (50 / 100 / 300 / 500 / 1000) and confirm — the game stays visible behind. Every flow ends in an explicit state: success, failure or "payment is being processed".</div></li>
-        <li><b>3</b><div><strong>Verification as a checklist with status.</strong> Each required document is a card with its own requirements, upload zone and state (required, loading, pending, approved), and the profile shows a "Pending" badge until the check is done.</div></li>
-        <li><b>4</b><div><strong>Bonuses with a clock.</strong> Every bonus card shows a countdown, the conditions and one action; a promo-code field sits on top, and an "only active" switch hides what has expired.</div></li>
-        <li><b>5</b><div><strong>Components with every state.</strong> Buttons come in contained, outlined and text styles, three sizes and four states; tabs, menu items, search and the bottom navigation are built the same way, so new screens assemble from existing parts.</div></li>
-      </ul>
-    </div>
-
-    <div class="block" style="display:block">
-      <div style="margin-bottom:40px"><div class="k">03</div><h3>Design system</h3></div>
-      <div class="steps">
-        <div class="step">
-          <div class="cap"><div class="n">FOUNDATIONS</div><h4>Colour and tabs</h4><p>A deep purple base, bright yellow and green accents with a primary and a hover gradient, pink and red for states. Category tabs in four widths for desktop and mobile.</p></div>
-          <div class="two"><div class="shot"><img src="img/rv_ds1.jpg" width="1172" height="691" alt="Colour palette" loading="lazy" decoding="async"></div><div class="shot"><img src="img/rv_ds2.jpg" width="1400" height="754" alt="Tabs" loading="lazy" decoding="async"></div></div>
-        </div>
-        <div class="step">
-          <div class="cap"><div class="n">COMPONENTS</div><h4>Buttons and navigation</h4><p>Buttons: 3 styles × 3 sizes × 4 states. Navigation: menu items, the desktop sidebar in open and collapsed forms, the mobile menu, search bar and bottom navigation.</p></div>
-          <div class="two"><div class="shot"><img src="img/rv_ds4.jpg" width="1400" height="1116" alt="Buttons" loading="lazy" decoding="async"></div><div class="shot"><img src="img/rv_ds5.jpg" width="1400" height="1696" alt="Navigation components" loading="lazy" decoding="async"></div></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="block" style="display:block">
-      <div style="margin-bottom:40px"><div class="k">04</div><h3>Key flows</h3></div>
-      <div class="steps">
-        <div class="step">
-          <div class="cap"><div class="n">LOBBY</div><h4>Games first</h4><p>A banner with the welcome offer, category tabs, and rails of Popular, New, Live casino and Instant games, followed by jackpot, recent and biggest wins.</p></div>
-          <div class="shot"><img src="img/rv_home2.jpg" width="1400" height="1933" alt="Lobby rails" loading="lazy" decoding="async"></div>
-        </div>
-        <div class="step">
-          <div class="cap"><div class="n">CASHIER</div><h4>Deposit and withdraw</h4><p>The deposit opens from the header over the lobby. Method, amount with presets, confirmation and a clear result. Withdraw shows the available balance next to the amount.</p></div>
-          <div class="stack">
-            <div class="shot"><img src="img/rv_home_dep.jpg" width="1400" height="995" alt="Deposit from the header" loading="lazy" decoding="async"></div>
-            <div class="phones" style="align-items:start"><div class="shot"><img src="img/rv_dep_amount.jpg" width="502" height="414" alt="Deposit amount" loading="lazy" decoding="async"></div><div class="shot"><img src="img/rv_wd_step2.jpg" width="502" height="383" alt="Withdraw amount" loading="lazy" decoding="async"></div><div class="shot"><img src="img/rv_dep_success.jpg" width="502" height="411" alt="Payment processing" loading="lazy" decoding="async"></div></div>
-          </div>
-        </div>
-        <div class="step">
-          <div class="cap"><div class="n">ACCOUNT</div><h4>Sign up and log in</h4><p>Registration carries the welcome bonus on the left, inline validation ("the email already exists"), phone with country code, currency and an optional bonus code.</p></div>
-          <div class="two" style="align-items:start"><div class="shot"><img src="img/rv_reg.jpg" width="1400" height="995" alt="Registration" loading="lazy" decoding="async"></div><div class="shot"><img src="img/rv_login.jpg" width="480" height="500" alt="Log in" loading="lazy" decoding="async"></div></div>
-        </div>
-        <div class="step">
-          <div class="cap"><div class="n">PROFILE & KYC</div><h4>Personal info, verification, history</h4><p>One profile with tabs for personal info, verification and settings; documents as status cards; bet, payment and bonus history as filterable tables.</p></div>
-          <div class="stack">
-            <div class="two"><div class="shot"><img src="img/rv_profile.jpg" width="1400" height="1069" alt="Profile" loading="lazy" decoding="async"></div><div class="shot"><img src="img/rv_verif.jpg" width="1400" height="1263" alt="Verification" loading="lazy" decoding="async"></div></div>
-            <div class="shot"><img src="img/rv_history.jpg" width="1400" height="1166" alt="Bet history" loading="lazy" decoding="async"></div>
-          </div>
-        </div>
-        <div class="step">
-          <div class="cap"><div class="n">BONUSES</div><h4>Available, active, expired</h4><p>A promo-code field, bonus cards with countdown and conditions, and separate lists for active and disabled bonuses.</p></div>
-          <div class="shot"><img src="img/rv_bonuses.jpg" width="1400" height="1652" alt="Bonuses" loading="lazy" decoding="async"></div>
-        </div>
-        <div class="step">
-          <div class="cap"><div class="n">CATALOGUE</div><h4>Category, providers, game, search</h4><p>A category grid, providers grouped with their games, a game page with the frame in focus, and a search pop-up with filters.</p></div>
-          <div class="stack">
-            <div class="two"><div class="shot"><img src="img/rv_category.jpg" width="1400" height="1361" alt="Category" loading="lazy" decoding="async"></div><div class="shot"><img src="img/rv_providers.jpg" width="1400" height="1361" alt="Providers" loading="lazy" decoding="async"></div></div>
-            <div class="two"><div class="shot"><img src="img/rv_game.jpg" width="1400" height="995" alt="Game page" loading="lazy" decoding="async"></div><div class="shot"><img src="img/rv_search.jpg" width="1400" height="995" alt="Search" loading="lazy" decoding="async"></div></div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="block" style="display:block">
-      <div style="margin-bottom:40px"><div class="k">05</div><h3>Mobile · 360 px</h3></div>
-      <div class="steps">
-        <div class="step">
-          <div class="cap"><div class="n">EVERY FLOW ON MOBILE</div><h4>Lobby, menu, cashier, account</h4><p>A bottom navigation with Deposit as the central action. Modals become full-screen sheets with large controls; the keyboard never covers the main button.</p></div>
-          <div class="stack">
-            <div class="phones">
-              <div class="shot"><img src="img/rv_m_home.jpg" width="720" height="1600" alt="Mobile lobby" loading="lazy" decoding="async"></div>
-              <div class="shot"><img src="img/rv_m_menu.jpg" width="720" height="1600" alt="Mobile menu" loading="lazy" decoding="async"></div>
-              <div class="shot"><img src="img/rv_m_dep.jpg" width="720" height="1600" alt="Mobile deposit" loading="lazy" decoding="async"></div>
-              <div class="shot"><img src="img/rv_m_reg.jpg" width="720" height="1600" alt="Mobile registration" loading="lazy" decoding="async"></div>
-            </div>
-            <div class="phones">
-              <div class="shot"><img src="img/rv_m_verif.jpg" width="720" height="1600" alt="Mobile verification" loading="lazy" decoding="async"></div>
-              <div class="shot"><img src="img/rv_m_bonus.jpg" width="720" height="1600" alt="Mobile bonuses" loading="lazy" decoding="async"></div>
-              <div class="shot"><img src="img/rv_m_game.jpg" width="720" height="1600" alt="Mobile game" loading="lazy" decoding="async"></div>
-              <div class="shot"><img src="img/rv_m_success.jpg" width="720" height="1600" alt="Mobile payment processing" loading="lazy" decoding="async"></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="block">
-      <div><div class="k">06</div><h3>Full lobby</h3></div>
-      <div>
-        <div class="fullpage"><img src="img/rv_full.jpg" width="1000" height="2075" alt="Rave — full desktop lobby" loading="lazy" decoding="async"></div>
-        <p class="hint">Scroll inside the frame to see the whole 1440 × 2989 desktop lobby.</p>
-      </div>
-    </div>
-
-    <div class="block">
-      <div><div class="k">07</div><h3>Outcome</h3></div>
-      <div class="outcome">
-        <div><b>140+ screens</b><p>The complete player journey on desktop and mobile, including success, failure, loading, pending and empty states.</p></div>
-        <div><b>Design system</b><p>Colours, gradients, tabs, buttons in every state and navigation components — the base the whole product is assembled from.</p></div>
-        <div><b>Money flows without surprises</b><p>Deposit, withdrawal and bonuses each end in an explicit result, so the player always knows what happened to their money.</p></div>
-      </div>
-    </div>
     <a class="nextcase" href="#bigdeal"><span>Next case</span><b>BigDeal Partners →</b></a>
   </div>
 </article>
@@ -991,7 +854,7 @@
   init();addEventListener('resize',init);document.addEventListener('visibilitychange',function(){if(!document.hidden)requestAnimationFrame(draw)});requestAnimationFrame(draw);
 })();
 (function(){
-  var views={home:1,bigdeal:1,lubit:1,capico:1,wagibet:1,rave:1};
+  var views={home:1,bigdeal:1,lubit:1,capico:1,wagibet:1};
   function show(){
     var h=(location.hash||'').replace('#','');
     var v=views[h]?h:'home';
