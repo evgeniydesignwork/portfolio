@@ -5,6 +5,9 @@ Plain HTML + CSS + a little JavaScript, no build step and no dependencies.
 
 **Live:** enable GitHub Pages (Settings → Pages → Deploy from branch `main` / root) and the site opens at `https://<owner>.github.io/<repo>/`.
 
+The header links back to the hub at `https://evgeniydesignwork.github.io/` (logo and home icon) and has a switcher
+to the other portfolios: Graphic (`/graphic-portfolio/`), Motion (`/motion/`) and UI/UX (this site).
+
 ## Structure
 
 ```
