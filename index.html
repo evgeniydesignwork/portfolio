@@ -213,12 +213,11 @@
 .switch a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @media (max-width:640px){
   .nav-right{gap:12px}
-  .nav-right .brand{font-size:15px}
   .switch a{padding:0 10px;font-size:13px}
   .nav .btn .tg-txt{display:none}
   .nav .btn{width:44px;padding:0;justify-content:center;gap:0}
 }
-@media (max-width:370px){.switch a{padding:0 8px;font-size:12px}.nav-right .brand{font-size:14px}}
+@media (max-width:370px){.switch a{padding:0 8px;font-size:12px}}
 .nav-left{gap:10px}
 .home-btn{width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--fg);transition:border-color .25s,box-shadow .3s,color .2s}
 .home-btn svg{width:18px;height:18px}
@@ -231,6 +230,10 @@
 .btn,.facts div,.outcome div,.scope div,.kit .card,.pcard,.tile,.nextcase,.casebar .back,.clip .frame,.reel-ctrl button,.lb button,.lb .x,.lb .nv{transition:border-color .25s,box-shadow .3s,transform .35s,background .2s,color .2s}
 .btn:not(.primary):hover,.casebar .back:hover,.nextcase:hover,.pcard:hover,.tile:hover,.facts div:hover,.outcome div:hover,.scope div:hover,.kit .card:hover,.reel-ctrl button:hover,.lb button:hover,.lb .x:hover,.lb .nv:hover,.clip:hover .frame{border-color:rgba(255,59,13,.75);box-shadow:0 0 26px -4px rgba(255,59,13,.45)}
 .btn:not(.primary):hover,.casebar .back:hover{color:#fff}
+
+/* "Evgeniy" — same face and size as on the hub page */
+@font-face{font-family:"Inter Display";font-weight:700;font-display:swap;src:url(https://evgeniydesignwork.github.io/portfolio/fonts/InterDisplay-Bold.woff2) format("woff2")}
+.nav-right .brand{font-family:"Inter Display","Inter",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-weight:700;font-size:18px;letter-spacing:-.01em}
 </style>
 </head>
 <body>
