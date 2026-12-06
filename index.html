@@ -204,16 +204,13 @@
 .nav-left{display:flex;align-items:center;gap:20px;min-width:0}
 .switch{display:flex;align-items:center;gap:2px;padding:4px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.03)}
 .switch a{display:inline-flex;align-items:center;justify-content:center;height:32px;padding:0 14px;border-radius:999px;font-size:var(--meta,14px);font-weight:500;line-height:1;color:var(--muted);white-space:nowrap;transition:color .2s,background .2s}
-.switch a:hover{color:var(--fg);background:rgba(255,255,255,.06)}
 .switch a[aria-current="page"]{background:var(--fg);color:#0e0e10}
-.switch a.home{padding:0 10px}
-.switch svg{width:16px;height:16px}
+.switch a:hover,.switch a[aria-current="page"]:hover{background:var(--accent);color:#fff}
 .switch a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @media (max-width:640px){
   .nav-left{gap:12px}
   .brand .bt{display:none}
   .switch a{padding:0 10px;font-size:13px}
-  .switch a.home{padding:0 8px}
   .nav .btn .tg-txt{display:none}
   .nav .btn{width:44px;padding:0;justify-content:center;gap:0}
 }
@@ -226,7 +223,7 @@
 
 <header class="nav">
   <div class="wrap">
-    <div class="nav-left"><a class="brand" href="https://evgeniydesignwork.github.io/" title="Home"><i></i><span class="bt">Evgeniy</span></a><div class="switch" role="navigation" aria-label="Portfolio directions"><a class="home" href="https://evgeniydesignwork.github.io/" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg></a><a href="https://evgeniydesignwork.github.io/graphic-portfolio/">Graphic</a><a href="https://evgeniydesignwork.github.io/motion/">Motion</a><a href="https://evgeniydesignwork.github.io/portfolio/" aria-current="page">UI/UX</a></div></div>
+    <div class="nav-left"><a class="brand" href="https://evgeniydesignwork.github.io/" title="Home"><i></i><span class="bt">Evgeniy</span></a><div class="switch" role="navigation" aria-label="Portfolio directions"><a href="https://evgeniydesignwork.github.io/graphic-portfolio/">Graphic</a><a href="https://evgeniydesignwork.github.io/motion/">Motion</a><a href="https://evgeniydesignwork.github.io/portfolio/" aria-current="page">UI/UX</a></div></div>
     <nav>
       <a href="#work">All work</a>
       <a href="#contact">Contact</a>
