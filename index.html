@@ -1015,7 +1015,7 @@ html,body{overflow-x:clip}
         <div><b>Money flows without surprises</b><p>Deposit, withdrawal and bonuses each end in an explicit result, so the player always knows what happened to their money.</p></div>
       </div>
     </div>
-    <a class="nextcase" href="#bigdeal"><span>Next case</span><b>BigDeal Partners →</b></a>
+    <a class="nextcase" href="#home"><span>Back to</span><b>All UI/UX work →</b></a>
   </div>
 </article>
 
@@ -1061,8 +1061,11 @@ html,body{overflow-x:clip}
     document.querySelectorAll('[data-view]').forEach(function(el){el.classList.toggle('on',el.getAttribute('data-view')===v)});
     if(h==='work'){var w=document.getElementById('work');if(w){w.scrollIntoView();return}}
     if(h==='contact'){var c=document.getElementById('contact');if(c){c.scrollIntoView();return}}
-    window.scrollTo(0,0);
+    var de=document.documentElement,sb=de.style.scrollBehavior;de.style.scrollBehavior='auto';
+    function top(){window.scrollTo(0,0);de.scrollTop=0;document.body.scrollTop=0}
+    top();requestAnimationFrame(function(){top();setTimeout(function(){top();de.style.scrollBehavior=sb},60)});
   }
+  if('scrollRestoration' in history)history.scrollRestoration='manual';
   window.addEventListener('hashchange',show);
   show();
 })();
